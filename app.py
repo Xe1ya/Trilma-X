@@ -49,7 +49,7 @@ except ImportError:
 APP_NAME = "Trilma"
 
 # モデル定義
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.6-flash"
 COHERE_MODEL = "command-r-plus-08-2024"
 GROQ_MODEL = "llama-3.3-70b-versatile"
 
