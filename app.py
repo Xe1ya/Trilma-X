@@ -57,7 +57,7 @@ SUMMARY_SIMILARITY_THRESHOLD = 0.55
 
 st.set_page_config(
     page_title=f"{APP_NAME} | Multi-AI Search",
-    page_icon="🔺",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -312,7 +312,7 @@ def build_summary(responses: Dict[str, Dict[str, Any]], cohere_api_key: str) -> 
 
 def render_sidebar() -> Dict[str, str]:
     with st.sidebar:
-        st.title(f"🔺 {APP_NAME}")
+        st.title(f" {APP_NAME}")
         st.caption("マルチAI並列検索 Engine")
         st.markdown("---")
 
@@ -382,7 +382,7 @@ def render_responses_section(responses: Dict[str, Dict[str, Any]]) -> None:
 def main() -> None:
     api_keys = render_sidebar()
 
-    st.title("🔺 TriOS Multi-AI Search")
+    st.title("Trilma Multi-AI Search")
     st.write("Google Gemini / Cohere Command R+ / Groq Llama 3.3 を同時に呼び出し、結果を自動整理・比較します。")
 
     query = st.text_input(
@@ -390,7 +390,7 @@ def main() -> None:
         placeholder="例: 量子コンピューティングの実用化における技術的課題を3点挙げて",
     )
 
-    if st.button("🚀 検索＆分析を実行", type="primary", use_container_width=True):
+    if st.button("検索＆分析を実行", type="primary", use_container_width=True):
         if not query.strip():
             st.warning("検索クエリを入力してください。")
             return
