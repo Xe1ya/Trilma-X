@@ -316,13 +316,13 @@ def render_sidebar() -> Dict[str, str]:
         st.caption("マルチAI並列検索 Engine")
         st.markdown("---")
 
-        st.subheader("🔑 APIキー設定")
+        st.subheader("APIキー設定")
         google_key = st.text_input("Google API Key", type="password", key="key_google")
         cohere_key = st.text_input("Cohere API Key", type="password", key="key_cohere")
         groq_key = st.text_input("Groq API Key", type="password", key="key_groq")
 
         st.markdown("---")
-        with st.expander("📦 SDK 状態確認"):
+        with st.expander("SDK 状態確認"):
             st.markdown(f"- **google-genai**: {'🟢 OK' if GOOGLE_SDK_AVAILABLE else '🔴 未インストール'}")
             st.markdown(f"- **cohere**: {'🟢 OK' if COHERE_SDK_AVAILABLE else '🔴 未インストール'}")
             st.markdown(f"- **groq**: {'🟢 OK' if GROQ_SDK_AVAILABLE else '🔴 未インストール'}")
@@ -331,15 +331,15 @@ def render_sidebar() -> Dict[str, str]:
 
 
 def render_summary_section(summary: Dict[str, Any], engine_used: str) -> None:
-    st.markdown("### 📊 統合アナリシス")
+    st.markdown("### 統合アナリシス")
     
-    badge = "🧠 Cohere (Command R+) 要約" if engine_used == "cohere" else "⚙️ 簡易テキスト分析（フォールバック）"
+    badge = "🧠 Cohere (Command R+) 要約" if engine_used == "cohere" else "簡易テキスト分析（フォールバック）"
     st.caption(f"分析エンジン: **{badge}**")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("#### ✅ 共通見解（合意事項）")
+        st.markdown("#### 共通見解（合意事項）")
         facts = summary.get("common_facts", [])
         if facts:
             for fact in facts:
@@ -348,7 +348,7 @@ def render_summary_section(summary: Dict[str, Any], engine_used: str) -> None:
             st.info("すべてのAIで完全一致する共通見解は検出されませんでした。")
 
     with col2:
-        st.markdown("#### 🔀 各AI独自の視点・追加情報")
+        st.markdown("#### 各AI独自の視点・追加情報")
         unique_points = summary.get("unique_points", {})
         has_unique = False
         for name, points in unique_points.items():
@@ -382,7 +382,7 @@ def render_responses_section(responses: Dict[str, Dict[str, Any]]) -> None:
 def main() -> None:
     api_keys = render_sidebar()
 
-    st.title("Trilma Multi-AI Search")
+    st.title("Trilma")
     st.write("Google Gemini / Cohere Command R+ / Groq Llama 3.3 を同時に呼び出し、結果を自動整理・比較します。")
 
     query = st.text_input(
