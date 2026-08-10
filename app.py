@@ -1,5 +1,5 @@
 """
-TriOS — Multi-AI Search Engine
+Trilma — Multi-AI Search Engine
 ------------------------------------------------------------
 Google Gemini / Cohere Command R+ / Groq Llama 3.3 の3モデルに
 concurrent.futures で並列問い合わせを行い、Cohere (Command R+) を
